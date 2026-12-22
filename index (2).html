@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para vos, mi amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#080609; --bordo:#4A1024; --rojo-vino:#761D38; --dorado:#D6B47A;
+  --rosa:#D8A5AD; --blanco:#F7EDE8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--blanco);font-family:var(--serif);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;transition:transform 1.8s ease}
+body.zoom main{transform:scale(1.04)}
+
+section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 1.5rem 7rem;text-align:center}
+.halo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 42%,rgba(118,29,56,.38),transparent 70%)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.in{opacity:1;transform:none}
+
+.kicker{font-family:var(--sans);font-weight:300;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--dorado);margin-bottom:1.4rem}
+h2{font-weight:400;font-style:italic;font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.15;letter-spacing:.01em;margin-bottom:1.5rem}
+.body{font-size:clamp(1.15rem,2.5vw,1.45rem);line-height:1.75;max-width:34rem;color:rgba(247,237,232,.9)}
+.body + .body{margin-top:1.2rem}
+.frase{font-size:clamp(1.7rem,4.8vw,2.8rem);font-style:italic;line-height:1.35;max-width:32rem;color:var(--blanco)}
+.btn{margin-top:2.6rem;background:transparent;border:1px solid var(--dorado);color:var(--dorado);padding:.95rem 2.2rem;font-family:var(--sans);font-weight:300;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:background .6s,color .6s,box-shadow .6s}
+.btn:hover,.btn:focus-visible{background:var(--dorado);color:var(--negro);box-shadow:0 0 42px rgba(214,180,122,.35);outline:none}
+
+/* ESCENA 01 */
+.rosa{width:min(190px,48vw);height:auto;animation:flota 7s ease-in-out infinite}
+.rosa-wrap{opacity:0;transform:scale(.8);animation:aparece 3s ease .3s forwards;filter:drop-shadow(0 0 30px rgba(158,47,78,.55))}
+@keyframes aparece{to{opacity:1;transform:scale(1)}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.intro-txt{margin-top:2.4rem;min-height:4.5rem}
+.intro-txt .l1{display:block;opacity:0;animation:fadeUp 2.2s ease 1.6s forwards;font-size:clamp(1.3rem,3.4vw,1.9rem);font-style:italic;color:rgba(247,237,232,.85);max-width:30rem}
+.intro-txt .l2{display:block;opacity:0;animation:fadeUp 2.2s ease 4.4s forwards;margin-top:1.2rem;font-size:clamp(1.8rem,5vw,2.9rem);font-style:italic;color:var(--blanco)}
+.intro-txt .btn{opacity:0;animation:fadeUp 2s ease 7s forwards}
+
+/* ESCENA 02 */
+.frases p{opacity:0;transform:translateY(20px);transition:opacity 1.8s ease,transform 1.8s ease}
+.frases p.in{opacity:1;transform:none}
+.frases p + p{margin-top:1.6rem}
+
+/* ESCENA 03 HISTORIA */
+.linea{position:relative;width:min(640px,100%);margin-top:1rem;text-align:left}
+.linea::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;background:linear-gradient(var(--dorado),transparent);opacity:.5}
+.momento{position:relative;padding:0 0 3.4rem 3.2rem;opacity:0;transform:translateY(30px);transition:opacity 1.4s ease,transform 1.4s ease}
+.momento.in{opacity:1;transform:none}
+.momento::before{content:"";position:absolute;left:12px;top:.5rem;width:13px;height:13px;border-radius:50%;background:var(--rojo-vino);box-shadow:0 0 0 4px rgba(214,180,122,.18),0 0 18px rgba(214,180,122,.5)}
+.num{font-family:var(--sans);font-size:.66rem;letter-spacing:.28em;color:var(--dorado);text-transform:uppercase}
+.momento h3{font-weight:400;font-style:italic;font-size:clamp(1.5rem,4vw,2rem);margin:.4rem 0 .9rem;color:var(--blanco)}
+.foto{width:100%;aspect-ratio:4/3;border:1px dashed rgba(214,180,122,.45);background:radial-gradient(circle at 50% 40%,rgba(118,29,56,.3),rgba(8,6,9,.6));display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(214,180,122,.7);background-size:cover;background-position:center;margin-bottom:1rem;border-radius:2px}
+.dedic{font-size:1.2rem;line-height:1.6;font-style:italic;color:rgba(247,237,232,.85)}
+.vacio{opacity:.45}
+.foto-img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;margin-bottom:1rem;border-radius:2px;border:1px solid rgba(214,180,122,.25);background:rgba(8,6,9,.5)}
+
+/* ESCENA 04 DETALLES */
+.detalle{min-height:100vh;min-height:100svh;justify-content:center}
+.detalle .visual{position:relative;width:min(340px,82vw);height:min(340px,82vw);display:flex;align-items:center;justify-content:center;margin-bottom:1.6rem}
+.visual svg{width:100%;height:100%;overflow:visible}
+.ramo .tallo{stroke:#4f6b3e;stroke-width:3;fill:none;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 2.4s ease}
+.ramo .flor{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.ramo.in .tallo{stroke-dashoffset:0}
+.ramo.in .flor{opacity:1;transform:scale(1)}
+.pandero-svg .sona{transform-box:fill-box;transform-origin:center;animation:sona 1.6s ease-in-out infinite}
+.pandero-svg .sona:nth-child(odd){animation-delay:.4s}
+.pandero-svg .aro{transform-box:view-box;transform-origin:110px 110px;animation:latido 1.6s ease-in-out infinite}
+@keyframes sona{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-4px);opacity:1}}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.maq-svg .brillo{animation:brillo 4s ease-in-out infinite}
+@keyframes brillo{0%,100%{opacity:.35}50%{opacity:.9}}
+.rosas-wrap{position:absolute;inset:-40px;pointer-events:none;overflow:hidden}
+.rosas-wrap .rosa{position:absolute;width:40%;left:30%;top:10%;opacity:.95}
+.rosas-wrap .rosa.r2{width:26%;left:4%;top:50%;filter:hue-rotate(-22deg) saturate(.85) brightness(1.25) drop-shadow(0 0 20px rgba(216,165,173,.4));animation-duration:9s}
+.petalo{position:absolute;top:-30px;width:14px;height:18px;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#D8A5AD,#761D38);opacity:.8;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 80px)) rotate(540deg)}}
+.pandero-tx{font-size:1.15rem}
+
+/* ESCENA 05 HOGAR */
+.hogar{background:linear-gradient(180deg,rgba(8,6,9,0) 0%,rgba(74,16,36,.35) 60%,rgba(8,6,9,.9) 100%)}
+.ventana{position:relative;width:min(300px,76vw);height:min(360px,96vw);border:1px solid rgba(214,180,122,.5);border-radius:160px 160px 4px 4px;background:radial-gradient(ellipse at 50% 110%,rgba(214,180,122,.55),transparent 60%),linear-gradient(180deg,#0d0a14,#2a0f1d);margin-bottom:2.4rem;overflow:hidden;box-shadow:0 0 70px rgba(214,180,122,.15) inset}
+.ventana::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 22%,#F7EDE8,transparent),radial-gradient(1.4px 1.4px at 45% 60%,#D6B47A,transparent),radial-gradient(1px 1px at 84% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 12% 72%,#F7EDE8,transparent);animation:titila 5s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:.6}50%{opacity:1}}
+.ventana .lampara{position:absolute;left:50%;bottom:0;width:60%;height:38%;transform:translateX(-50%);background:radial-gradient(ellipse at bottom,rgba(214,180,122,.5),transparent 70%)}
+.hogar .body{margin-top:.6rem}
+
+/* ESCENA 06 CARTA */
+.sobre{position:relative;width:min(360px,84vw);height:230px;margin:1rem auto 0;background:linear-gradient(160deg,#F7EDE8,#E0CBC3);border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 60px rgba(214,180,122,.12);cursor:pointer;transition:transform .8s ease,box-shadow .8s;outline:none}
+.sobre:hover,.sobre:focus-visible{transform:translateY(-6px)}
+.sobre:focus-visible{box-shadow:0 0 0 2px var(--dorado),0 30px 60px rgba(0,0,0,.6)}
+.solapa{position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(#EAD8D0,#D2B9B0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1.2s ease .2s,opacity 1.2s ease .6s;z-index:2}
+.sobre.abierto .solapa{transform:rotateX(180deg);opacity:0}
+.sello{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9E2F4E,#4A1024 70%);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 3px rgba(214,180,122,.35);z-index:3;transition:opacity .7s ease,transform .7s ease}
+.sobre.abierto .sello{opacity:0;transform:scale(.4)}
+.sobre-txt{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--sans);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#4A1024;z-index:1}
+.sobre.abierto .sobre-txt{opacity:0;transition:opacity .6s}
+#carta-wrap{width:min(640px,100%);max-height:0;opacity:0;overflow:hidden;transition:max-height 1.6s ease,opacity 1.6s ease,margin .6s}
+#carta-wrap.abierta{max-height:none;opacity:1;overflow:visible;margin-top:2.4rem}
+.carta{background:linear-gradient(170deg,#F7EDE8,#EADBD3);color:#2a1018;padding:clamp(2rem,6vw,3.4rem) clamp(1.5rem,6vw,3.6rem);text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55);border-radius:3px;position:relative}
+.carta::before{content:"";position:absolute;inset:10px;border:1px solid rgba(74,16,36,.18);pointer-events:none;border-radius:2px}
+.carta .saludo{font-style:italic;font-size:1.5rem;margin-bottom:1.4rem;color:#4A1024}
+.carta p{font-size:1.2rem;line-height:1.75;margin-bottom:1.1rem;opacity:0;transform:translateY(10px);transition:opacity 1.4s ease,transform 1.4s ease}
+.carta p.vis{opacity:1;transform:none}
+.carta .firma{margin-top:1.8rem;font-style:italic;font-size:1.4rem;color:#4A1024;opacity:0;transition:opacity 1.6s ease}
+.carta .firma.vis{opacity:1}
+
+/* ESCENA 07 FUTURO / ESTRELLAS */
+.cielo{background:radial-gradient(ellipse at 50% 0%,rgba(118,29,56,.35),transparent 60%)}
+.estrellas{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 70%,#D6B47A,transparent),radial-gradient(1px 1px at 55% 15%,#fff,transparent),radial-gradient(1.2px 1.2px at 80% 40%,#F7EDE8,transparent),radial-gradient(1px 1px at 92% 80%,#fff,transparent),radial-gradient(1.4px 1.4px at 18% 88%,#D6B47A,transparent),radial-gradient(1px 1px at 65% 90%,#fff,transparent);background-size:100% 100%;animation:titila 6s ease-in-out infinite}
+.fila{display:block;opacity:0;transform:translateY(16px);transition:opacity 1.6s ease,transform 1.6s ease;font-size:clamp(1.5rem,4.4vw,2.4rem);font-style:italic;line-height:1.5;max-width:30rem;margin:.6rem auto}
+.fila.in{opacity:1;transform:none}
+
+/* ESCENA FINAL */
+.final{min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 40%,rgba(214,180,122,.22),transparent 60%)}
+.rosa-final{width:min(230px,58vw);filter:drop-shadow(0 0 50px rgba(214,180,122,.45)) drop-shadow(0 0 20px rgba(158,47,78,.6))}
+.feliz{font-size:clamp(2.2rem,7vw,4.4rem);font-style:italic;line-height:1.15;margin:2rem 0 1rem;color:var(--blanco);text-shadow:0 0 40px rgba(214,180,122,.35)}
+.gracias{font-size:clamp(1.2rem,3vw,1.6rem);color:rgba(247,237,232,.9)}
+.te-amo{margin-top:1.6rem;font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.6;color:var(--dorado);max-width:30rem}
+.firma-final{margin-top:2.4rem;font-family:var(--sans);font-weight:300;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rosa)}
+
+/* REPRODUCTOR */
+#player{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;gap:14px;padding:10px 16px;background:rgba(8,6,9,.92);border:1px solid rgba(214,180,122,.22);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.5);font-family:var(--sans)}
+#play{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--dorado);background:transparent;color:var(--dorado);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:background .4s,color .4s}
+#play:hover,#play:focus-visible{background:var(--dorado);color:var(--negro);outline:none}
+#play:disabled{opacity:.35;cursor:not-allowed}
+.info{flex:1 1 auto;min-width:0}
+.info .t{font-size:.8rem;letter-spacing:.06em;color:var(--blanco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .e{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(214,180,122,.8);margin-top:2px;display:flex;align-items:center;gap:8px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
+.eq i{display:block;width:2px;height:3px;background:var(--dorado);border-radius:1px;transition:height .3s}
+#player.sonando .eq i{animation:eq 1s ease-in-out infinite}
+#player.sonando .eq i:nth-child(2){animation-delay:.2s}
+#player.sonando .eq i:nth-child(3){animation-delay:.4s}
+#player.sonando .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:10px}}
+.barra{display:flex;align-items:center;gap:8px;margin-top:6px}
+.barra span{font-size:.6rem;color:rgba(247,237,232,.6);min-width:32px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:3px;background:rgba(214,180,122,.25);border-radius:3px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--dorado);border:none}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--dorado);border:none}
+#prog{flex:1 1 auto;min-width:0}
+#vol{width:70px;flex:0 0 auto}
+@media (max-width:520px){#vol{display:none}}
+
+@media (max-width:520px){
+  section{padding:5rem 1.2rem 8rem}
+  .momento{padding-left:2.6rem}
+}
+@media (max-width:520px){
+  section{padding:5rem 1.2rem 8rem}
+  .momento{padding-left:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){.rosa-wrap,.intro-txt .l1,.intro-txt .l2,.intro-txt .btn{opacity:1;transform:none}}
+</style>
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+
+<!-- 01 · EL COMIENZO -->
+<section id="inicio">
+  <div class="halo"></div>
+  <div class="rosa-wrap" id="rosa-intro"></div>
+  <div class="intro-txt">
+    <span class="l1">Hay personas que llegan a nuestra vida y la cambian para siempre...</span>
+    <span class="l2">Y vos sos esa persona para mí.</span>
+    <button class="btn" id="btn-intro">Quiero mostrarte algo</button>
+  </div>
+</section>
+
+<!-- 02 · PARA LA PERSONA QUE AMO -->
+<section id="palabras">
+  <div class="halo"></div>
+  <div class="frases">
+    <p class="kicker">Para la persona que amo</p>
+    <p class="frase">"No sé si alguna vez voy a encontrar las palabras suficientes para explicarte lo feliz que me hace compartir mi vida con vos."</p>
+  </div>
+</section>
+
+<!-- 03 · NUESTRA HISTORIA -->
+<section id="historia">
+  <div class="kicker reveal">Nuestra historia</div>
+  <h2 class="reveal">Los momentos que fuimos construyendo</h2>
+  <div class="linea" id="linea"></div>
+</section>
+
+<!-- 04 · LOS PEQUEÑOS DETALLES -->
+<section id="detalles" style="min-height:auto;padding-bottom:2rem">
+  <div class="kicker reveal">Lo que recuerdo</div>
+  <h2 class="reveal">Los pequeños detalles</h2>
+  <p class="body reveal" style="max-width:30rem">Cada uno de estos regalos tiene su propia escena. Bajá despacio.</p>
+</section>
+
+<!-- A · FLORES AMARILLAS -->
+<section class="detalle" id="flores-amarillas">
+  <div class="halo"></div>
+  <div class="visual reveal"><div class="ramo" id="ramo" style="width:100%;height:100%"></div></div>
+  <div class="kicker reveal">Flores amarillas</div>
+  <p class="body reveal" id="tx-flores"></p>
+</section>
+
+<!-- B · ROSAS -->
+<section class="detalle" id="rosas">
+  <div class="halo"></div>
+  <div class="visual reveal">
+    <div class="rosas-wrap" id="rosas-wrap" aria-hidden="true"></div>
+    <div id="rosas-flor" style="display:flex;justify-content:center;width:100%"></div>
+  </div>
+  <div class="kicker reveal">Rosas</div>
+  <p class="body reveal" id="tx-rosas"></p>
+</section>
+
+<!-- C · PANDERO -->
+<section class="detalle" id="pandero">
+  <div class="halo"></div>
+  <div class="visual reveal" id="pandero-vis"></div>
+  <div class="kicker reveal">El pandero</div>
+  <p class="body reveal" id="tx-pandero"></p>
+</section>
+
+<!-- D · MAQUILLAJE -->
+<section class="detalle" id="maquillaje">
+  <div class="halo"></div>
+  <div class="visual reveal" id="maq-vis"></div>
+  <div class="kicker reveal">El maquillaje</div>
+  <p class="body reveal" id="tx-maquillaje"></p>
+</section>
+
+<!-- 05 · NUESTRO HOGAR -->
+<section class="hogar" id="hogar">
+  <div class="ventana reveal" aria-hidden="true"><div class="lampara"></div></div>
+  <div class="kicker reveal">Nuestro hogar</div>
+  <p class="body reveal" id="tx-hogar1"></p>
+  <p class="body reveal" id="tx-hogar2"></p>
+</section>
+
+<!-- 06 · UNA CARTA PARA VOS -->
+<section id="carta">
+  <div class="halo"></div>
+  <div class="kicker reveal">Una carta para vos</div>
+  <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir la carta">
+    <div class="solapa"></div>
+    <div class="sello"></div>
+    <span class="sobre-txt">Tocá para abrir</span>
+  </div>
+  <div id="carta-wrap">
+    <article class="carta" id="carta-txt"></article>
+  </div>
+</section>
+
+<!-- 07 · TODO LO QUE TODAVÍA NOS QUEDA -->
+<section class="cielo" id="futuro">
+  <div class="estrellas" aria-hidden="true"></div>
+  <div class="kicker reveal">Lo que viene</div>
+  <div id="futuro-lineas"></div>
+</section>
+
+<!-- 08 · FINAL -->
+<section class="final" id="final">
+  <div class="halo"></div>
+  <div class="kicker reveal" id="fecha-final"></div>
+  <div id="rosa-final"></div>
+  <h2 class="feliz reveal">Feliz cumpleaños, mi amor.</h2>
+  <p class="gracias reveal">Gracias por compartir tu vida conmigo.</p>
+  <p class="te-amo reveal">Te amo. Hoy, mañana y en todos los días que nos quedan por vivir.</p>
+  <p class="firma-final reveal">Con todo mi amor.</p>
+</section>
+
+</main>
+
+<!-- REPRODUCTOR PERSISTENTE -->
+<div id="player" role="region" aria-label="Reproductor de nuestra canción">
+  <button id="play" aria-label="Reproducir">▶</button>
+  <div class="info">
+    <div class="t" id="titulo"></div>
+    <div class="e"><span id="estado-txt"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <div class="barra">
+      <input type="range" id="prog" min="0" max="100" value="0" step="0.1" aria-label="Progreso">
+      <span id="tiempo">0:00</span>
+    </div>
+  </div>
+  <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen">
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<script>
+/* ==========================================================
+   CONFIGURACIÓN CENTRAL — editá todo lo personal desde acá.
+   ========================================================== */
+const CONFIG = {
+  cumple: "22 de diciembre",
+  boda: "noviembre",                       // completá el año o el día si querés
+  cancion: {
+    titulo: "Soy",
+    artista: "Tu Poeta",
+    src: "music/Alex_Campo_-_Tu_Poeta_(mp3.pm).mp3"       // subí el MP3 dentro de la carpeta audio/
+  },
+  // Línea de tiempo: completá "foto" con una ruta (ej. "fotos/1.jpg") y "texto" con un recuerdo real.
+  momentos: [
+    { titulo: "Nuestra historia",                          foto: "IMG/IMG-20250504-WA00702.jpg", texto: "todavia recuerdo esta foto y como me hacias sonreir sin pensarlo ni imaginarlo" },
+    { titulo: "Los primeros detalles",                     foto: "IMG/20250503_111657.jpg", texto: "te acordas de estas flores mi princesa?" },
+    { titulo: "Los momentos compartidos",                  foto: "IMG/IMG-20260727-WA0041.jpg", texto: "ni mencionar cuando quisimos ir a la colectora nos perdimos y nos volvimos abajo del puente de guillermina" },
+    { titulo: "Nuestro matrimonio en noviembre",           foto: "IMG/20261124_125900.jpg", texto: "sin palabras porque te juro que estoy llorando cuando estoy haciendo esto y veo esta foto " },
+    { titulo: "Nuestro primer cumpleaños viviendo juntos", foto: "IMG/IMG-20261128-WA0083.jpg", texto: "tan lejos estabamos para ahora dormirl, vivir y amarte sin un telefono de por medio" }
+  ],
+  detalles: {
+    flores: "Me acuerdo de esas flores amarillas que alguna vez te regalé. A veces un detalle parece pequeño, pero para mí siempre fue una manera de decirte que estaba pensando en vos.",
+    rosas:  "Las rosas siempre fueron una manera de sorprenderte. Me gusta regalarte flores, verte sonreír y saber que pude hacerte un poquito más feliz.",
+    pandero:"Recuerdo el pandero que te regalé porque sé cuánto te gusta bailar y disfrutar de la danza en la iglesia. Me encanta que tengas cosas que te apasionen y quiero seguir acompañándote en todo aquello que te haga feliz.",
+    maquillaje:"Este cumpleaños quise regalarte maquillaje, otro pequeño detalle para vos. Porque me gusta sorprenderte, me gusta verte disfrutar de tus regalos y me encanta tener motivos para hacerte sonreír."
+  },
+  hogar: [
+    "Hoy no solamente compartimos momentos. Compartimos un hogar, nuestros días, nuestras responsabilidades y nuestros sueños.",
+    "Me hace feliz saber que cuando termina el día tengo a mi lado a la persona con la que quiero seguir construyendo mi vida."
+  ],
+  carta: {
+    saludo: "Mi amor:",
+    parrafos: [
+      "Te escribo esta carta porque hay cosas que pienso todos los días y que no siempre me sale decirte en voz alta. La primera es esta: lo feliz que me hace tenerte.",
+      "No es una frase para ocasiones especiales. Es algo que siento en lo cotidiano, en los días comunes, y que se volvió parte de cómo entiendo mi vida.",
+      "Nos casamos en noviembre y todavía me emociona pensarlo. Empezar esta etapa como matrimonio con vos es una de las cosas más lindas que me pasaron, y la vivo con mucha alegría.",
+      "Compartir nuestro hogar me importa mucho. No es solo un lugar: es el espacio donde nos cuidamos, nos reímos, nos hacemos cargo de nuestras cosas y vamos armando nuestros días.",
+      "Me acuerdo de los pequeños detalles. Las flores amarillas, las rosas, el pandero que te regalé porque sé cuánto te gusta la danza en la iglesia, y el maquillaje de este cumpleaños. Cada uno fue una forma de decirte que pienso en vos.",
+      "Quiero seguir sorprendiéndote, verte disfrutar de tus cosas y tener motivos para hacerte sonreír. Y quiero acompañarte en lo que sueñes y en lo que te apasiona, porque me importa todo lo que te hace feliz.",
+      "No te prometo cosas grandiosas. Te prometo lo que sí puedo cumplir: estar, elegirte cada día y construir con vos un futuro, paso a paso.",
+      "Gracias por compartir tu vida conmigo. Sos mi lugar tranquilo y la persona con la que quiero estar siempre."
+    ],
+    firma: "Con todo mi amor."
+  },
+  futuro: [
+    "Si algo tengo claro es que quiero seguir compartiendo mi vida con vos.",
+    "Quiero más cumpleaños, más flores, más risas, más recuerdos y miles de momentos que todavía no vivimos.",
+    "Quiero que sigamos construyendo nuestro hogar y que nunca nos falten motivos para elegirnos."
+  ]
+};
+
+/* ==========================================================
+   HELPERS Y SVG
+   ========================================================== */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const ROSA = `<svg class="rosa" viewBox="0 0 200 300" aria-hidden="true">
+  <defs><radialGradient id="rg" cx="50%" cy="45%" r="60%">
+    <stop offset="0" stop-color="#C9466F"/><stop offset=".55" stop-color="#761D38"/><stop offset="1" stop-color="#3a0c1b"/>
+  </radialGradient></defs>
+  <path d="M100 300 V170" stroke="#2f5a3a" stroke-width="4" fill="none"/>
+  <path d="M100 240 C75 232 60 215 58 196 C80 200 96 214 100 226Z" fill="#2f5a3a"/>
+  <path d="M100 260 C124 252 138 236 140 218 C118 222 104 236 100 248Z" fill="#2f5a3a"/>
+  <path d="M100 40 C64 46 50 84 56 114 C62 146 80 160 100 160 C120 160 138 146 144 114 C150 84 136 46 100 40Z" fill="url(#rg)"/>
+  <path d="M100 60 C80 66 74 92 80 112 C86 132 114 132 120 112 C126 92 120 66 100 60Z" fill="#8f2a4d" opacity=".85"/>
+  <path d="M100 84 C92 88 90 104 96 110 C104 114 110 104 106 96Z" fill="#4A1024" opacity=".9"/>
+</svg>`;
+
+function flor(x, y, r, color, center, delay = 0) {
+  // Una capa exterior con translate (atributo SVG) y una interior con la animación CSS:
+  // así la animación CSS no pisa la posición de cada flor.
+  let p = "";
+  for (let i = 0; i < 9; i++) {
+    const giro = i * 40 + (i % 2 ? 8 : 0);
+    p += `<path d="M0 0 C ${r*0.42} ${-r*0.25}, ${r*0.5} ${-r*1.05}, 0 ${-r*1.0} C ${-r*0.5} ${-r*1.05}, ${-r*0.42} ${-r*0.25}, 0 0 Z" transform="rotate(${giro})" fill="${color}" stroke="#B8893F" stroke-width="0.8" opacity=".95"/>`;
+  }
+  return `<g transform="translate(${x} ${y})"><g class="flor" style="transition-delay:${delay}s">${p}<circle r="${r*0.26}" fill="${center}" stroke="#8a6a3a" stroke-width="0.6"/></g></g>`;
+}
+
+function ramoSVG() {
+  const focos = [[110,70,30],[62,105,26],[160,108,26],[92,150,24],[136,156,24]];
+  const tallos = focos.map(([x,y]) => `<path class="tallo" d="M110 300 Q${(110+x)/2} ${(300+y)/2+20} ${x} ${y+20}"/>`).join("");
+  const hojas = `<path d="M110 250 C90 240 80 225 80 210 C98 214 108 230 110 240Z" fill="#4f6b3e" opacity=".85"/>
+                 <path d="M110 240 C130 230 142 215 142 200 C124 204 114 220 110 230Z" fill="#4f6b3e" opacity=".85"/>`;
+  const flores = focos.map(([x,y,r],i) => flor(x,y,r,"#F0D68A","#D6B47A", 0.4 * i)).join("");
+  return `<svg viewBox="0 0 220 320" aria-hidden="true">${tallos}${hojas}${flores}</svg>`;
+}
+
+function panderoSVG() {
+  let sonajas = "";
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const x = 110 + Math.cos(a) * 96, y = 110 + Math.sin(a) * 96;
+    sonajas += `<circle class="sona" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#D6B47A"/>`;
+  }
+  return `<svg class="pandero-svg" viewBox="0 0 220 220" aria-hidden="true">
+    <defs>
+      <radialGradient id="pm" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#F7EDE8" stop-opacity=".85"/><stop offset="1" stop-color="#D8A5AD" stop-opacity=".35"/></radialGradient>
+      <linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6B47A"/><stop offset="1" stop-color="#761D38"/></linearGradient>
+    </defs>
+    <g class="aro">
+      <circle cx="110" cy="110" r="90" fill="none" stroke="url(#pa)" stroke-width="10"/>
+      <circle cx="110" cy="110" r="78" fill="url(#pm)" opacity=".4"/>
+      <circle cx="110" cy="110" r="64" fill="none" stroke="#D6B47A" stroke-width="1" opacity=".5"/>
+      <path d="M70 110 Q110 150 150 110" fill="none" stroke="#D6B47A" stroke-width="1" opacity=".35"/>
+    </g>
+    ${sonajas}
+  </svg>`;
+}
+
+function maquillajeSVG() {
+  return `<svg class="maq-svg" viewBox="0 0 260 260" aria-hidden="true">
+    <defs>
+      <radialGradient id="pol" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#F7EDE8"/><stop offset=".6" stop-color="#D8A5AD"/><stop offset="1" stop-color="#761D38"/></radialGradient>
+      <linearGradient id="lab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A1024"/><stop offset=".5" stop-color="#9E2F4E"/><stop offset="1" stop-color="#4A1024"/></linearGradient>
+    </defs>
+    <circle cx="90" cy="130" r="62" fill="#2a1018" stroke="#D6B47A" stroke-width="3"/>
+    <circle cx="90" cy="130" r="48" fill="url(#pol)"/>
+    <circle class="brillo" cx="72" cy="108" r="10" fill="#F7EDE8" opacity=".6"/>
+    <rect x="160" y="70" width="32" height="130" rx="6" fill="url(#lab)" stroke="#D6B47A" stroke-width="1.5"/>
+    <rect x="160" y="60" width="32" height="18" rx="3" fill="#D6B47A"/>
+    <path d="M176 200 L176 232" stroke="#D6B47A" stroke-width="2"/>
+    <path d="M160 232 Q176 262 192 232 Z" fill="#9E2F4E"/>
+    <circle class="brillo" cx="170" cy="120" r="6" fill="#F7EDE8" opacity=".5"/>
+  </svg>`;
+}
+
+/* ==========================================================
+   RENDER DE CONTENIDO
+   ========================================================== */
+$('#rosa-intro').innerHTML = ROSA;
+$('#rosa-final').innerHTML = ROSA.replace('class="rosa"', 'class="rosa rosa-final"');
+$('#rosas-flor').innerHTML = ROSA + ROSA.replace('class="rosa"', 'class="rosa" style="width:52%;margin-left:-6%;filter:hue-rotate(-22deg) saturate(.85) brightness(1.25)"');
+$('#ramo').innerHTML = ramoSVG();
+$('#pandero-vis').innerHTML = panderoSVG();
+$('#maq-vis').innerHTML = maquillajeSVG();
+$('#fecha-final').textContent = CONFIG.cumple;
+$('#tx-flores').textContent = CONFIG.detalles.flores;
+$('#tx-rosas').textContent = CONFIG.detalles.rosas;
+$('#tx-pandero').textContent = CONFIG.detalles.pandero;
+$('#tx-maquillaje').textContent = CONFIG.detalles.maquillaje;
+$('#tx-hogar1').textContent = CONFIG.hogar[0];
+$('#tx-hogar2').textContent = CONFIG.hogar[1];
+$('#futuro-lineas').innerHTML = CONFIG.futuro.map(t => `<span class="fila">${t}</span>`).join("");
+
+// Pétalos que caen dentro de la escena de rosas
+(function () {
+  const w = $('#rosas-wrap');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span');
+    p.className = 'petalo';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    p.style.animationDuration = (7 + Math.random() * 7) + 's';
+    p.style.animationDelay = (-Math.random() * 12) + 's';
+    p.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+    w.appendChild(p);
+  }
+})();
+
+// Línea de tiempo
+$('#linea').innerHTML = CONFIG.momentos.map((m, i) => `
+  <article class="momento">
+    <div class="num">Momento ${String(i + 1).padStart(2, '0')}</div>
+    <h3>${m.titulo}</h3>
+    ${m.foto ? `<img class="foto-img" src="${m.foto}" alt="${m.titulo}">` : `<div class="foto">Espacio para una foto</div>`}
+    <p class="dedic ${m.texto ? '' : 'vacio'}">${m.texto || 'Espacio para un recuerdo'}</p>
+  </article>`).join("");
+
+// Carta
+(function () {
+  const c = CONFIG.carta;
+  $('#carta-txt').innerHTML =
+    `<p class="saludo">${c.saludo}</p>` +
+    c.parrafos.map(t => `<p class="parrafo">${t}</p>`).join("") +
+    `<p class="firma">${c.firma}</p>`;
+})();
+
+/* ==========================================================
+   FONDO ANIMADO (pétalos y polvo de luz)
+   ========================================================== */
+const cv = $('#fx'), ctx = cv.getContext('2d');
+let DPR = Math.min(window.devicePixelRatio || 1, 2), intensidad = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = innerWidth * DPR; cv.height = innerHeight * DPR;
+}
+resize(); addEventListener('resize', resize);
+
+const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NPETALOS = reducido ? 6 : 22, NPOLVO = reducido ? 20 : 60;
+
+function nuevoPetalo(inicio) {
+  return { x: Math.random() * innerWidth, y: inicio ? Math.random() * innerHeight : -24,
+    r: 6 + Math.random() * 7, vy: 0.4 + Math.random() * 0.6, vx: -0.3 + Math.random() * 0.6,
+    rot: Math.random() * 6, vr: -0.02 + Math.random() * 0.04, prof: 0.4 + Math.random() * 0.6 };
+}
+function nuevoPolvo(inicio) {
+  return { x: Math.random() * innerWidth, y: inicio ? Math.random() * innerHeight : innerHeight + 10,
+    r: 0.6 + Math.random() * 1.8, vy: 0.15 + Math.random() * 0.3, a: Math.random() * 6, tw: 0.01 + Math.random() * 0.02 };
+}
+const petalos = Array.from({ length: NPETALOS }, () => nuevoPetalo(true));
+const polvo = Array.from({ length: NPOLVO }, () => nuevoPolvo(true));
+
+function dibujaPetalo(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+  ctx.globalAlpha = 0.3 + p.prof * 0.5;
+  const g = ctx.createRadialGradient(0, 0, 1, 0, 0, p.r);
+  g.addColorStop(0, '#D8A5AD'); g.addColorStop(0.7, '#9E2F4E'); g.addColorStop(1, '#4A1024');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 0, p.r * 0.6, p.r, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function cuadro() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const d of polvo) {
+    d.y -= d.vy * intensidad; d.a += d.tw;
+    if (d.y < -5) Object.assign(d, nuevoPolvo(false));
+    ctx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(d.a));
+    ctx.fillStyle = '#D6B47A';
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const p of petalos) {
+    p.y += p.vy * (0.5 + intensidad * 0.5) * p.prof * 1.2;
+    p.x += p.vx + Math.sin(p.y / 60) * 0.3;
+    p.rot += p.vr * intensidad;
+    if (p.y > innerHeight + 30) Object.assign(p, nuevoPetalo(false));
+    dibujaPetalo(p);
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(cuadro);
+}
+cuadro();
+
+/* ==========================================================
+   INTERACCIONES Y REVELADO AL DESPLAZAR
+   ========================================================== */
+const io = new IntersectionObserver(entradas => {
+  for (const e of entradas) {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }
+}, { threshold: 0.25 });
+
+$$('.reveal, .ramo, .momento').forEach(el => io.observe(el));
+$$('.fila').forEach((el, i) => el.style.transitionDelay = (i * 0.9) + 's');
+
+// Frases de la escena 02 con retardo
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      $$('#palabras .frases > *').forEach((p, i) => setTimeout(() => p.classList.add('in'), 300 + i * 1400));
+      obs.disconnect();
+    }
+  }), { threshold: 0.3 });
+  obs.observe($('#palabras'));
+})();
+
+// Escena de futuro: las frases aparecen una por una
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      $$('#futuro .fila').forEach((f, i) => setTimeout(() => f.classList.add('in'), 400 + i * 1500));
+      obs.disconnect();
+    }
+  }), { threshold: 0.35 });
+  obs.observe($('#futuro'));
+})();
+
+// Intensidad de pétalos en la escena final
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    intensidad = e.isIntersecting ? 2.2 : 1;
+  }), { threshold: 0.4 });
+  obs.observe($('#final'));
+})();
+
+// Botón de la escena de inicio: zoom cinematográfico y avance
+$('#btn-intro').addEventListener('click', () => {
+  intensidad = 3;
+  document.body.classList.add('zoom');
+  setTimeout(() => $('#palabras').scrollIntoView({ behavior: 'smooth' }), 900);
+  setTimeout(() => { intensidad = 1; document.body.classList.remove('zoom'); }, 2600);
+});
+
+// Sobre
+function abrirCarta() {
+  const s = $('#sobre');
+  if (s.classList.contains('abierto')) return;
+  s.classList.add('abierto');
+  $('#carta-wrap').classList.add('abierta');
+  const ps = $$('#carta-txt .parrafo');
+  ps.forEach((p, i) => setTimeout(() => p.classList.add('vis'), 1500 + i * 1100));
+  setTimeout(() => $('#carta-txt .firma').classList.add('vis'), 1500 + ps.length * 1100 + 600);
+  setTimeout(() => $('#carta-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' }), 1700);
+}
+$('#sobre').addEventListener('click', abrirCarta);
+$('#sobre').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirCarta(); } });
+
+/* ==========================================================
+   REPRODUCTOR
+   ========================================================== */
+(function () {
+  const audio = $('#audio'), play = $('#play'), prog = $('#prog'), vol = $('#vol');
+  const tiempo = $('#tiempo'), estado = $('#estado-txt'), player = $('#player');
+  let disponible = true;
+
+  $('#titulo').textContent = `${CONFIG.cancion.titulo} · ${CONFIG.cancion.artista}`;
+  audio.src = CONFIG.cancion.src;
+  audio.volume = parseFloat(vol.value);
+  estado.textContent = 'Nuestra canción';
+
+  const fmt = s => {
+    if (!isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return `${m}:${String(r).padStart(2, '0')}`;
+  };
+
+  const faltante = () => `No encuentro el archivo ${CONFIG.cancion.src}`;
+
+  audio.addEventListener('error', () => { estado.textContent = faltante(); });
+
+  play.addEventListener('click', () => {
+    if (audio.paused) {
+      if (audio.error) audio.load();   // reintenta si el archivo apareció después de abrir la página
+      audio.play()
+        .then(() => { estado.textContent = 'Nuestra canción'; })
+        .catch(() => { estado.textContent = faltante(); });
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play', () => { play.textContent = '❚❚'; play.setAttribute('aria-label', 'Pausar'); player.classList.add('sonando'); });
+  audio.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', 'Reproducir'); player.classList.remove('sonando'); });
+  audio.addEventListener('ended', () => { play.textContent = '▶'; player.classList.remove('sonando'); });
+
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) prog.value = (audio.currentTime / audio.duration) * 100;
+    tiempo.textContent = fmt(audio.currentTime);
+  });
+  prog.addEventListener('input', () => {
+    if (audio.duration) audio.currentTime = (prog.value / 100) * audio.duration;
+  });
+  vol.addEventListener('input', () => { audio.volume = parseFloat(vol.value); });
+})();
+</script>
+</body>
+</html>
